@@ -1,0 +1,16 @@
+# MATLAB / Simulink generated cache
+slprj/
+*.slxc
+*.asv
+*.autosave
+*.mex*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
