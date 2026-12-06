@@ -15,7 +15,7 @@
 This repository implements and benchmarks a **Nonlinear Robust Asymptotic Inverter** (based on the *Robust Inversion Theory* of A. V. Ilyin, S. K. Korovin, and V. V. Fomichev) for **autonomous vehicle lateral trajectory tracking** under severe external and parametric uncertainties:
 
 - **Critical Scenario**: ISO-style Double Lane Change (DLC, $\Delta Y = 3.5\text{ m}$) at $v_x = 60\text{ km/h}$ ($16.67\text{ m/s}$).
-- **Severe Disturbances**: Non-stationary crosswind gusts up to $15\text{ m/s}$ ($d_y$ up to $643\text{ N}$, yaw moment $d_r = 0.3\, d_y$) + dynamic $-32\%$ tire cornering stiffness / wet-road friction drop.
+- **Severe Disturbances**: Non-stationary crosswind gusts up to 15 m/s ($d_y$ up to 643 N, yaw moment $d_r = 0.3\, d_y$) + dynamic **−32%** tire cornering stiffness / wet-road friction drop.
 - **Dual Verification**:
   1. **MATLAB / Simulink (`matlab_simulink/`)**: 2-DOF Dynamic Bicycle Model with time-varying tire stiffness comparing **Classical LQR**, **Robust Inverter (`sgn`)**, and **Chattering-Free Robust Inverter (`sat(s/ε)`)**.
   2. **Python Benchmark (`python_benchmark/`)**: Extended verification on **Nonlinear Pacejka Magic Formula Tires** comparing **LQR**, **Receding-Horizon Linear MPC ($N_p = 15, N_c = 5$)**, and **Robust Inverter (`sat(s/ε)`)**.
@@ -34,7 +34,7 @@ For the 2-DOF lateral tracking error model with output $y = e_y$, the relative d
 
 Defining the Hurwitz sliding surface $s(t) = \dot{e}_y(t) + \alpha e_y(t)$ ($\alpha = 3.0\text{ s}^{-1}$), the robust inverting steering law is:
 
-$$\delta(t) = \left(\frac{C_{f0}}{m_0}\right)^{-1} \left[ -\alpha \dot{e}_y + \frac{C_{f0} + C_{r0}}{m_0 v_x} v_y + \frac{a C_{f0} - b C_{r0}}{m_0 v_x} r + v_x r_d - K \cdot \operatorname{sat}\!\left(\frac{s(t)}{\varepsilon}\right) \right]$$
+$$\delta(t) = \left(\frac{C_{f0}}{m_0}\right)^{-1} \left[ -\alpha \dot{e}_y + \frac{C_{f0} + C_{r0}}{m_0 v_x} v_y + \frac{a C_{f0} - b C_{r0}}{m_0 v_x} r + v_x r_d - K \cdot \mathrm{sat}\!\left(\frac{s(t)}{\varepsilon}\right) \right]$$
 
 where $K = 5.5\text{ m/s}^2 > \sup|D(t)|$ and boundary layer $\varepsilon = 0.08$ eliminates steering chattering while guaranteeing ultimate boundedness.
 
@@ -42,7 +42,7 @@ where $K = 5.5\text{ m/s}^2 > \sup|D(t)|$ and boundary layer $\varepsilon = 0.08
 
 ## Benchmark Results / 实验对比结果
 
-### 1. MATLAB / Simulink (Time-Varying Tire Stiffness $-32\%$ + $15\text{ m/s}$ Crosswind)
+### 1. MATLAB / Simulink (Time-Varying Tire Stiffness −32% + 15 m/s Crosswind)
 
 | Controller | $\max\|e_y\|$ [m] | $\text{RMSE}(e_y)$ [m] | $\max\|e_\psi\|$ [deg] | $\max\|\delta\|$ [deg] | Steering TV [deg] |
 | :--- | :---: | :---: | :---: | :---: | :---: |
